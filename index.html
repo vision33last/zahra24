@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy 24th, Zahra ✦</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120821;--ink:#fff3ec;--pink:#ff6fa5;--gold:#ffd27a;--violet:#8d6bff;--paper:#fff8f1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(circle at 50% 0,#3d1966,var(--bg) 60%) fixed var(--bg);color:var(--ink);font:400 16px/1.8 "DM Sans",sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{z-index:0}#fx{z-index:20}
+section{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 20px;gap:22px}
+h1,h2{font-family:"Playfair Display",serif;font-weight:700;line-height:1.15}
+h1{font-size:clamp(46px,10vw,96px)}
+h2{font-size:clamp(32px,6.5vw,58px)}
+h2 em{color:var(--pink);font-style:italic}
+p{max-width:580px}
+.fa{font-family:Vazirmatn,sans-serif;direction:rtl;line-height:2.1}
+.lead{font-size:18px;color:#e6d3df}
+button{font:600 15px "DM Sans",sans-serif;cursor:pointer;border:0;border-radius:99px;padding:14px 30px;background:linear-gradient(110deg,var(--pink),var(--gold));color:#2b0d22;box-shadow:0 8px 30px #ff6fa566;transition:transform .2s}
+button:hover{transform:scale(1.05)}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.ghost{background:transparent;color:var(--ink);border:1px solid #ffd6e488;box-shadow:none}
+
+#gate{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .9s,visibility .9s;padding:20px}
+#gate.off{opacity:0;visibility:hidden}
+#gate .env{font-size:86px;animation:beat 1.4s infinite}
+@keyframes beat{15%{transform:scale(1.18)}30%{transform:scale(1)}}
+#gate small{color:#c9b0c4;letter-spacing:.2em;text-transform:uppercase;font-size:12px}
+
+#music{position:fixed;bottom:18px;left:18px;z-index:30;padding:10px 16px;font-size:14px}
+
+#hero{justify-content:flex-start;padding-top:34vh}
+.eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--pink)}
+.cake{position:relative;width:260px;height:230px;margin-top:20px}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:16px;background:radial-gradient(circle at 12px 16px,#fff0e6 11px,transparent 12px) 0 0/34px 100% repeat-x,linear-gradient(100deg,#d9528a,#ff9fbd,#c2457f)}
+.t1{bottom:0;width:250px;height:80px}.t2{bottom:76px;width:180px;height:64px}
+.num{position:absolute;bottom:132px;font:80px/1 Lalezar,sans-serif;color:var(--gold);transition:opacity .5s}
+.num.a{left:82px}.num.b{left:140px}
+.num i{position:absolute;left:50%;top:-18px;width:16px;height:26px;margin-left:-8px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(at 50% 75%,#fff8b0,#ffb13d 50%,#ff5c6c);box-shadow:0 0 30px 10px #ffb13d77;animation:fl .3s infinite alternate}
+@keyframes fl{to{transform:rotate(7deg) scale(1.1)}}
+.out .num i{animation:none;opacity:0;transition:.5s}
+#hint{color:var(--gold);min-height:28px}
+
+/* memories */
+.gallery{position:relative;width:100%;max-width:980px;min-height:620px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:28px 22px;margin-top:10px}
+.polaroid{position:relative;background:var(--paper);padding:12px 12px 44px;border-radius:4px;box-shadow:0 22px 50px #0009;width:min(230px,44vw);cursor:zoom-in;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.polaroid:nth-child(odd){transform:rotate(-4deg)}
+.polaroid:nth-child(even){transform:rotate(3deg) translateY(18px)}
+.polaroid:nth-child(3n){transform:rotate(-2deg) translateY(-10px)}
+.polaroid:hover,.polaroid:focus-visible{transform:rotate(0) scale(1.07) translateY(-6px);box-shadow:0 30px 70px #ff6fa555;z-index:2}
+.polaroid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+.polaroid.wide{width:min(340px,50vw)}
+.polaroid.wide img{aspect-ratio:4/3}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:12px;font:italic 500 16px "Playfair Display",serif;color:#4a2038;text-align:center}
+.polaroid:focus-visible{outline:3px solid var(--gold)}
+
+/* songs */
+.songs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;width:100%;max-width:980px}
+.song{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;padding:16px;border-radius:18px;background:#ffffff0d;border:1px solid #ffd6e62a;transition:transform .3s,box-shadow .3s}
+.song:hover,.song:focus-visible{transform:translateY(-6px);box-shadow:0 20px 50px #ff6fa533}
+.song img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:linear-gradient(135deg,#ff6fa5,#8d6bff)}
+.song b{font:700 17px "Playfair Display",serif;color:var(--ink)}
+.song em{font-style:normal;font-size:12px;color:var(--gold);letter-spacing:.08em}
+
+.paper{background:var(--paper);color:#3a1c33;border-radius:8px;padding:36px 28px;max-width:620px;box-shadow:0 30px 80px #0008,0 0 60px #ff6fa544;text-align:left}
+.paper[hidden]{display:none}
+.paper.in{animation:in 1s both}
+@keyframes in{from{opacity:0;transform:translateY(70px) rotate(5deg) scale(.85)}}
+.paper p{margin-bottom:16px}
+.paper .en{font-family:"Playfair Display",serif;font-style:italic;font-size:17px;direction:ltr;text-align:left}
+
+/* balloons */
+.row{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;max-width:780px}
+.balloon{width:130px;height:160px;border-radius:50%;padding:10px;box-shadow:inset -14px -16px 30px #0004,inset 10px 10px 20px #fff5;font:400 20px Lalezar,sans-serif;color:#fff;animation:bob 3s ease-in-out infinite alternate}
+.balloon:nth-child(2n){animation-delay:-1.5s}
+@keyframes bob{to{translate:0 -18px}}
+#msg{min-height:90px;font-size:19px;color:var(--gold)}
+
+/* footer */
+.footer{padding:30px;color:#8e7a92;font-size:13px;letter-spacing:.1em}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:50;background:#0a0410ee;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:88vh;border-radius:10px;box-shadow:0 30px 90px #000}
+#lb p{position:absolute;bottom:20px;left:0;right:0;text-align:center;font:italic 18px "Playfair Display",serif;color:#ffe3ee}
+
+.heart{position:fixed;z-index:25;pointer-events:none;color:var(--pink);animation:up 2s forwards;font-size:18px}
+@keyframes up{to{translate:0 -140px;opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="env">💌</div>
+  <small>one little surprise</small>
+  <h2>Zahra, I made something <em>for you</em></h2>
+  <p class="lead">Turn your sound on 🎧</p>
+  <button id="open">Open it</button>
+</div>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button id="music" class="ghost" aria-label="Toggle music">🔊 Music</button>
+
+<section id="hero">
+  <div class="eyebrow">24 · level unlocked</div>
+  <h1>Happy 24th,<br><em>Zahra.</em></h1>
+  <p class="fa">امروز روز توئه، قندعسلم! امیدوارم ۲۴ سالگیت پر از خنده‌های از ته دل، اتفاقای قشنگ و آرزوهایی باشه که یکی‌یکی واقعی می‌شن. خیلی دوستت دارم. ♡</p>
+  <p class="lead">Today the universe is celebrating 24 beautiful years of you, and I get to call you my love.</p>
+  <button onclick="document.getElementById('wish').scrollIntoView()">Let's light the candles 🎂</button>
+</section>
+
+<section id="wish">
+  <div class="eyebrow">make a wish</div>
+  <h2>Close your eyes, <em>wish</em>, then blow</h2>
+  <div class="cake" id="cake">
+    <div class="num a">2<i></i></div><div class="num b">4<i></i></div>
+    <div class="tier t2"></div><div class="tier t1"></div>
+  </div>
+  <p id="hint">Use the mic and blow gently, or tap the button below.</p>
+  <button id="mic">🎤 Blow with mic</button>
+  <button id="tap" class="ghost">Blow without mic</button>
+</section>
+
+<section id="memories">
+  <div class="eyebrow">our little universe</div>
+  <h2>Some of my <em>favorite</em> moments</h2>
+  <p class="lead">Tap any photo to look at it closer.</p>
+  <div class="gallery">
+    <figure class="polaroid wide" tabindex="0"><img src="photos/p9.jpg" alt="Zahra lying on a red bed" loading="lazy"><figcaption>sleepy and gorgeous</figcaption></figure>
+    <figure class="polaroid" tabindex="0"><img src="photos/p1.jpg" alt="Zahra in a car with her hand on her cheek" loading="lazy"><figcaption>my favorite place</figcaption></figure>
+    <figure class="polaroid" tabindex="0"><img src="photos/p2.jpg" alt="Mirror selfie of us in a red-lit hall" loading="lazy"><figcaption>us, being us</figcaption></figure>
+    <figure class="polaroid" tabindex="0"><img src="photos/p3.jpg" alt="Two drinks and chips on a dark table" loading="lazy"><figcaption>cheers to tonight</figcaption></figure>
+    <figure class="polaroid" tabindex="0"><img src="photos/p4.jpg" alt="Close-up of Zahra with a playful look" loading="lazy"><figcaption>that look</figcaption></figure>
+    <figure class="polaroid wide" tabindex="0"><img src="photos/p5.jpg" alt="Holding hands next to a bouquet of daisies" loading="lazy"><figcaption>daisies and your hand in mine</figcaption></figure>
+    <figure class="polaroid" tabindex="0"><img src="photos/p6.jpg" alt="Us leaning together under red neon" loading="lazy"><figcaption>my favorite person</figcaption></figure>
+    <figure class="polaroid" tabindex="0"><img src="photos/p7.jpg" alt="Zahra laughing in the car" loading="lazy"><figcaption>you, laughing</figcaption></figure>
+    <figure class="polaroid" tabindex="0"><img src="photos/p8.jpg" alt="Mirror selfie of us in a cozy room" loading="lazy"><figcaption>my home is wherever you are</figcaption></figure>
+  </div>
+</section>
+
+<section id="songs">
+  <div class="eyebrow">our soundtrack</div>
+  <h2>Songs that <em>remind me of you</em></h2>
+  <div class="songs" id="songList"></div>
+</section>
+
+<section>
+  <div class="eyebrow">pop a balloon</div>
+  <h2>Five things I <em>love</em> about you</h2>
+  <div class="row" id="balloons"></div>
+  <p id="msg" aria-live="polite"></p>
+</section>
+
+<section>
+  <div class="eyebrow">a letter, just for you</div>
+  <h2>Open the <em>letter</em></h2>
+  <button id="read">Break the seal 💗</button>
+  <div class="paper" id="letter" hidden>
+    <p class="fa">تولدت مبارک قشنگ‌ترین دختر دنیا ❤️</p>
+    <p class="fa">امیدوارم سال جدید زندگیت پر از اتفاقای قشنگ، خنده‌های از ته دل، آرامش و آرزوهایی باشه که یکی‌یکی به حقیقت تبدیل می‌شن. امیدوارم هیچ‌وقت دلت از چیزی نگیره، هیچ غمی اون‌قدر بزرگ نشه که لبخندت رو ازت بگیره و همیشه دلیل‌های زیادی برای خوشحال بودن داشته باشی.</p>
+    <p class="fa">می‌دونم این روزا شرایط جوری نیست که بتونیم کنار هم باشیم و خیلی چیزا رو از نزدیک تجربه کنیم، ولی دلم می‌خواست بدونی فاصله هیچ‌وقت از ارزش لحظه‌های قشنگی که با هم داشتیم کم نمی‌کنه. شاید الان نتونم روز تولدت کنارت باشم، باهات کیک ببرم یا از نزدیک ببینم چقدر خوشحالی، ولی از همین فاصله هم می‌خوام یکی از آدمایی باشم که لبخند رو به لبت میاره.</p>
+    <p class="fa">امیدوارم امسال بیشتر از همیشه خودت رو دوست داشته باشی، به خودت افتخار کنی، به آرزوهات نزدیک‌تر بشی و زندگی باهات مهربون‌تر باشه. تو لایق قشنگ‌ترین اتفاقایی و امیدوارم دنیا هم اینو بهت ثابت کنه.</p>
+    <p class="fa">مراقب اون قلب مهربون و اون لبخند قشنگت باش. امیدوارم یه روزی تولدت رو جایی جشن بگیریم که دیگه خبری از فاصله و دلتنگی نباشه و تمام چیزایی که الان فقط می‌تونیم تصورشون کنیم، واقعی بشن.</p>
+    <p class="fa">تولدت مبارک دختر دوست‌داشتنی من. امیدوارم امسال، سالِ اتفاقای خوبت باشه. ❤️</p>
+    <p class="en">I hope 24 brings you the kind of happiness that sneaks up on you, and a thousand little reasons to smile. You deserve softness on hard days and excitement on ordinary ones. Happy 24th birthday, my love. ♡</p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">one more thing</div>
+  <h2>You are my <em>best gift</em></h2>
+  <p class="lead">Make a wish, my love. 24 looks lovely on you.</p>
+  <button id="boom">Light up the sky 🎆</button>
+  <div class="footer">Made with ♡ · for my favorite human, always &amp; forever</div>
+</section>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><img alt=""><p></p></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const sky=$('sky'),fx=$('fx'),s=sky.getContext('2d'),f=fx.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,stars=[],bits=[],dots=[],mx=-999,my=-999;
+
+// Build "ZAHRA" from particles that drift in from the top
+function build(){
+  W=innerWidth;H=innerHeight;
+  [sky,fx].forEach(c=>{c.width=W;c.height=H});
+  stars=Array.from({length:130},()=>[Math.random()*W,Math.random()*H,Math.random()*1.5+.3,Math.random()*6]);
+  const o=document.createElement('canvas'),g=o.getContext('2d');
+  o.width=W;o.height=H;
+  g.font=`${Math.min(W*.2,H*.16,190)}px Lalezar,sans-serif`;
+  g.textAlign='center';g.textBaseline='middle';
+  g.fillText('ZAHRA',W/2,H*.18);
+  const d=g.getImageData(0,0,W,H).data,step=W<600?4:6;
+  dots=[];
+  for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step)
+    if(d[(y*W+x)*4+3]>128)dots.push({x:Math.random()*W,y:Math.random()*H,tx:x,ty:y,c:Math.random()<.7?'#ff6fa5':'#ffd27a'});
+}
+function burst(x,y,n=90){
+  const h=Math.random()*80+310;
+  for(let i=0;i<n;i++){const a=Math.random()*7,v=Math.random()*7+1;
+    bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:70,c:`hsl(${(h+Math.random()*50)%360} 100% 70%)`})}
+}
+function show(n=8){for(let i=0;i<n;i++)setTimeout(()=>burst(Math.random()*W,Math.random()*H*.6),i*280)}
+function loop(t){
+  s.clearRect(0,0,W,H);
+  s.fillStyle='#fff';
+  for(const [x,y,r,p] of stars){s.globalAlpha=.4+.4*Math.sin(t/700+p);s.fillRect(x,y,r,r)}
+  s.globalAlpha=1;
+  if(scrollY<H*.9)for(const p of dots){
+    let tx=p.tx,ty=p.ty-scrollY;
+    const dx=tx-mx,dy=ty-my,q=Math.hypot(dx,dy);
+    if(q<70&&q>0){tx+=dx/q*(70-q);ty+=dy/q*(70-q)}
+    if(!calm){p.x+=(tx-p.x)*.07;p.y+=(ty+scrollY-p.y-scrollY)*.07}else{p.x=tx;p.y=ty}
+    s.fillStyle=p.c;s.fillRect(p.x,p.y,3,3);
+  }
+  f.clearRect(0,0,W,H);
+  bits=bits.filter(b=>b.l-->0);
+  for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.08;b.vx*=.98;f.globalAlpha=b.l/70;f.fillStyle=b.c;f.fillRect(b.x,b.y,4,4)}
+  requestAnimationFrame(loop);
+}
+
+// Birthday tune made in code, no audio file needed
+let ac,out,on=false,timer;
+const N=[392,392,440,392,523,494,392,392,440,392,587,523,392,392,784,659,523,494,440,698,698,659,523,587,523];
+const L=[.75,.25,1,1,1,2,.75,.25,1,1,1,2,.75,.25,1,1,1,1,2,.75,.25,1,1,1,2];
+function play(){
+  out=ac.createGain();out.connect(ac.destination);
+  let t=ac.currentTime+.1;
+  N.forEach((n,i)=>{const o=ac.createOscillator(),g=ac.createGain(),d=L[i]*.5;
+    o.type='triangle';o.frequency.value=n;
+    g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.18,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d+.3);
+    o.connect(g).connect(out);o.start(t);o.stop(t+d+.3);t+=d});
+  timer=setTimeout(play,(t-ac.currentTime+2)*1000);
+}
+function music(v){
+  on=v;$('music').textContent=v?'🔊 Music':'🔇 Muted';
+  clearTimeout(timer);if(out)out.disconnect();
+  if(v){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();play()}
+}
+$('music').onclick=()=>music(!on);
+$('open').onclick=()=>{$('gate').classList.add('off');scrollTo(0,0);build();music(true);show(5)};
+
+// Blow out candles
+let stream;
+function blow(){
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+  if($('cake').classList.contains('out'))return;
+  $('cake').classList.add('out');
+  $('hint').textContent='Your wish is on its way to the stars ✨';
+  show(10);
+}
+$('tap').onclick=blow;
+$('mic').onclick=async()=>{
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    ac=ac||new AudioContext();await ac.resume();
+    const an=ac.createAnalyser();ac.createMediaStreamSource(stream).connect(an);
+    const a=new Uint8Array(an.fftSize);let hits=0;
+    $('hint').textContent='Listening… blow nice and hard 🌬️';
+    (function listen(){
+      if(!stream)return;
+      an.getByteTimeDomainData(a);
+      const v=Math.sqrt(a.reduce((m,x)=>m+(x-128)**2,0)/a.length);
+      hits=v>28?hits+1:0;
+      hits>8?blow():requestAnimationFrame(listen);
+    })();
+  }catch(e){$('hint').textContent='Mic not available here. Use the button below.'}
+};
+
+// Songs (YouTube covers link out to the video)
+const SONGS=[
+  {title:'Haminim Ke Hastim', id:'ot8YWLSff9M'},
+  {title:'First Class',       id:'TuT5kpFxF2A'},
+  {title:'Call Me',           id:'WxP0olUkZps'},
+  {title:'Mi Amor',           id:'6RVGfO45_XM'}
+];
+SONGS.forEach(song=>{
+  const a=document.createElement('a');
+  a.className='song';
+  a.href=`https://www.youtube.com/watch?v=${song.id}`;
+  a.target='_blank';
+  a.rel='noopener';
+  a.innerHTML=`<img src="https://img.youtube.com/vi/${song.id}/hqdefault.jpg" alt="${song.title} cover"><b>${song.title}</b><em>Listen on YouTube ↗</em>`;
+  $('songList').append(a);
+});
+
+// Balloons
+[['Your smile','The most beautiful thing my eyes get to see.','#ff6fa5'],
+['Your presence','Even an ordinary day feels special with you.','#8d6bff'],
+['Your habits','The tiny details that make you, you.','#f2a23c'],
+['Your dreams','They are big, and I am your biggest fan.','#2fb8ac'],
+['Your jokes','Even the weird ones. Especially the weird ones.','#e8506a']].forEach(([n,m,c])=>{
+  const b=document.createElement('button');
+  b.className='balloon';b.textContent=n;b.style.background=c;
+  b.onclick=()=>{const r=b.getBoundingClientRect();burst(r.x+65,r.y+80,50);$('msg').textContent=n+': '+m;b.style.visibility='hidden'};
+  $('balloons').append(b);
+});
+
+// Letter
+$('read').onclick=()=>{$('letter').hidden=false;$('letter').classList.add('in');$('read').hidden=true;burst(innerWidth/2,innerHeight/2)};
+
+// Lightbox for photos
+const lb=$('lb');
+function openPhoto(fig){
+  lb.querySelector('img').src=fig.querySelector('img').src;
+  lb.querySelector('img').alt=fig.querySelector('img').alt;
+  lb.querySelector('p').textContent=fig.querySelector('figcaption').textContent;
+  lb.classList.add('open');
+}
+document.querySelectorAll('.polaroid').forEach(fig=>{
+  fig.addEventListener('click',()=>openPhoto(fig));
+  fig.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhoto(fig)}});
+});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+
+$('boom').onclick=()=>show(20);
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+addEventListener('click',e=>{
+  if(e.target.closest('button,figure,#lb'))return;
+  const h=document.createElement('div');h.className='heart';h.textContent='♥';
+  h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';
+  document.body.append(h);setTimeout(()=>h.remove(),2000);
+});
+let lw=innerWidth;
+addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;build()}});
+build();requestAnimationFrame(loop);
+document.fonts.load('100px Lalezar').then(build);
+</script>
+</body>
+</html>
